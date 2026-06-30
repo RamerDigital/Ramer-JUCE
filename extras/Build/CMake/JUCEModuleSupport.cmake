@@ -587,9 +587,14 @@ function(juce_add_module module_path)
     _juce_get_metadata("${metadata_dict}" minimumCppStandard module_cpp_standard)
 
     if(module_cpp_standard)
-        target_compile_features(${module_name} INTERFACE cxx_std_${module_cpp_standard})
+        target_compile_features(${module_name} INTERFACE cxx_std_20)
     else()
-        target_compile_features(${module_name} INTERFACE cxx_std_11)
+        target_compile_features(${module_name} INTERFACE cxx_std_20)
+    endif()
+
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang" AND CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+        target_compile_options(${module_name} INTERFACE -mcpu=apple-m1 -flto=thin)
+        target_link_options(${module_name} INTERFACE -flto=thin)
     endif()
 
     if(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
