@@ -79,7 +79,7 @@
 #endif
 
 #ifndef JUCE_USE_ARM_NEON
- #if (__ARM_NEON || __ARM_NEON__) && ! JUCE_USE_VDSP_FRAMEWORK
+ #if (__ARM_NEON || __ARM_NEON__)
   #define JUCE_USE_ARM_NEON 1
  #endif
 #endif
