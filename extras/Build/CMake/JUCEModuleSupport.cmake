@@ -592,7 +592,7 @@ function(juce_add_module module_path)
         target_compile_features(${module_name} INTERFACE cxx_std_20)
     endif()
 
-    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang" AND CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+    if(APPLE AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
         target_compile_options(${module_name} INTERFACE -mcpu=apple-m1 -flto=thin)
         target_link_options(${module_name} INTERFACE -flto=thin)
     endif()
