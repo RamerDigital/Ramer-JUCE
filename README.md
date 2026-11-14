@@ -1,3 +1,28 @@
+## Ramer Digital Fork — Apple Silicon, ARM64 NEON & C++20 Optimization
+
+This repository is a specialized fork of **JUCE 8.0.14** maintained by **Ramer Digital** (`ramerdigital`).
+
+### Objective
+
+Provide a **C++20-standardized** JUCE base tuned for **Apple Silicon (`arm64` / macOS)** real-time audio DSP and plugin builds (such as `Ramer-TS-M1N3`), ready for clean Git submodule consumption without upstream CI/CD boilerplate.
+
+### Summary of Modifications
+
+* **Apple Silicon & ThinLTO Compiler Tuning**:
+  * Updated `juce_add_module` in [`extras/Build/CMake/JUCEModuleSupport.cmake`](extras/Build/CMake/JUCEModuleSupport.cmake) to inject `-mcpu=apple-m1` and `-flto=thin` compile flags plus `-flto=thin` link options on Apple Clang targets (`if(APPLE AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")`).
+* **Concurrent ARM64 NEON & Accelerate vDSP**:
+  * Updated [`modules/juce_audio_basics/juce_audio_basics.h`](modules/juce_audio_basics/juce_audio_basics.h) to remove the `&& ! JUCE_USE_VDSP_FRAMEWORK` exclusion, keeping `JUCE_USE_ARM_NEON` enabled alongside Accelerate `vDSP` on non-Simulator ARM64 Apple targets.
+* **Mandatory C++20 Module Baseline**:
+  * Enforced `cxx_std_20` compile features across all JUCE modules in [`extras/Build/CMake/JUCEModuleSupport.cmake`](extras/Build/CMake/JUCEModuleSupport.cmake).
+* **Clean Submodule Packaging**:
+  * Removed upstream `.github/` CI/CD workflows, actions, and issue/PR templates (retaining `modules/juce_midi_ci/ci/` MIDI-CI C++ implementation files) and added `/.build/` to `.gitignore`.
+
+### License
+
+All upstream JUCE dual-licensing (**AGPLv3** / commercial JUCE 8 license) and third-party dependency notices in [`LICENSE.md`](LICENSE.md) are preserved.
+
+---
+
 ![alt text](https://assets.juce.com/juce/JUCE_banner_github.png "JUCE")
 
 JUCE is an open-source cross-platform C++ application framework for creating
